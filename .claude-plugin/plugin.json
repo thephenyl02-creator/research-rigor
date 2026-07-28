@@ -1,0 +1,8 @@
+{
+  "name": "research-rigor",
+  "description": "Evidence discipline for AI research tasks - verify, disclose, diverge, escalate.",
+  "version": "1.6.0",
+  "author": {
+    "name": "Fenil"
+  }
+}

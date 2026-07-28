@@ -1,0 +1,13 @@
+{
+  "name": "research-rigor",
+  "owner": {
+    "name": "Fenil"
+  },
+  "plugins": [
+    {
+      "name": "research-rigor",
+      "source": "./",
+      "description": "Evidence discipline for AI research tasks - verify, disclose, diverge, escalate. One small skill, measured 100% vs 28% rigor-assertion pass rate against baseline."
+    }
+  ]
+}

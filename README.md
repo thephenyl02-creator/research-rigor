@@ -26,17 +26,38 @@ A wrong claim in code gets caught — the test fails, the app breaks. A wrong cl
 
 The always-on cost is only the skill's description in the agent's skill list (~70 tokens). The body loads on research-shaped tasks only.
 
+## Measured results
+
+Tested 2026-07-28: three realistic research prompts (exploratory landscape survey, narrow tool comparison, time-sensitive solution hunt), each run twice by the same model (Claude Sonnet) — once with the skill, once without — and graded by independent fresh-context graders against six objective assertions per report (claim-adjacent citations or labels, coverage footer, no vague attributions, URL spot-checks resolving and supporting their claims, plus per-task checks like "divergence gate stays off for narrow comparisons").
+
+| Metric | With skill | Without |
+|---|---|---|
+| Assertions passed | **18/18 (100%)** | 5/18 (28%) |
+| Token overhead | +17% | — |
+| Wall-time overhead | +42% | — |
+
+Qualitative highlights: the with-skill runs caught two real in-the-wild snippet hallucinations (a blog claiming Cypress can test Electron apps; a search summary claiming the Vibe app is Whisper-only) by escalating to primary sources, and correctly refused to repeat a widely-circulated statistic they couldn't extract from its primary source. The starkest baseline failure mode: one unaided run performed 9 searches and opened **zero pages** — a professional-looking report resting entirely on search snippets.
+
+Trigger-accuracy eval (simulated skill-selection, 3 blind judges, majority vote): **28/28 queries correct** — 20 realistic (10 should-trigger incl. non-English and no-"research"-keyword phrasings, 10 near-miss traps like *"research shows dark mode reduces eye strain — put that in the marketing copy"*) plus 8 hard boundary cases, with all 84 individual votes unanimous.
+
+Caveats, per this skill's own rules: single run per arm (n=3 pairs, not a large sample); graders verify sourcing structure and spot-check URLs, not the deep factual correctness of every claim; trigger eval simulates the selection decision rather than measuring production telemetry.
+
 ## Install
 
-**Claude Code (personal, all projects):**
+**Claude Code (plugin — recommended):** run once inside Claude Code:
 
-```bash
-mkdir -p ~/.claude/skills/research-rigor && cp SKILL.md ~/.claude/skills/research-rigor/
+```
+/plugin marketplace add thephenyl02-creator/research-rigor
+/plugin install research-rigor@research-rigor
 ```
 
-**Claude Code (single project):** copy to `.claude/skills/research-rigor/SKILL.md` in the repo.
+**Any Agent-Skills-compatible tool** (Claude Code, Cursor, Copilot, Codex, …) via the community [skills CLI](https://github.com/vercel-labs/skills):
 
-**Other agents:** the file follows the open [Agent Skills](https://agentskills.io/specification) format (`SKILL.md` with `name` + `description` frontmatter); any compatible host (Codex, Gemini CLI, Cursor, etc.) can load it as-is.
+```bash
+npx skills add thephenyl02-creator/research-rigor
+```
+
+**Manual fallback:** copy `SKILL.md` into `~/.claude/skills/research-rigor/` (all projects) or `.claude/skills/research-rigor/` (one project). The file follows the open [Agent Skills](https://agentskills.io/specification) format; any compatible host loads it as-is.
 
 ## Prior art, and what's actually different
 
