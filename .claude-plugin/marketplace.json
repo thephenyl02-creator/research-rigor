@@ -3,11 +3,20 @@
   "owner": {
     "name": "Fenil"
   },
+  "metadata": {
+    "description": "Evidence discipline for AI research tasks - verify, disclose, diverge, escalate. One small skill, measured 100% vs 28% rigor-assertion pass rate against baseline.",
+    "version": "1.7.0"
+  },
   "plugins": [
     {
       "name": "research-rigor",
-      "source": "./",
-      "description": "Evidence discipline for AI research tasks - verify, disclose, diverge, escalate. One small skill, measured 100% vs 28% rigor-assertion pass rate against baseline."
+      "description": "Evidence discipline for AI research tasks - verify, disclose, diverge, escalate. One small skill, measured 100% vs 28% rigor-assertion pass rate against baseline.",
+      "version": "1.7.0",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/thephenyl02-creator/research-rigor/releases/download/v1.7.0/research-rigor-plugin-1.7.0.zip",
+        "sha256": "676481b62ecaf53ed647466f47597d7b5143f394e4231892db8e8ee5af35eb11"
+      }
     }
   ]
 }

@@ -44,11 +44,38 @@ Caveats, per this skill's own rules: single run per arm (n=3 pairs, not a large 
 
 ## Install
 
-**Claude Code (plugin — recommended):** run once inside Claude Code:
+Pick the path that matches you.
+
+**New to Claude Code?** One command sets up everything — Claude Code itself
+included. macOS / Linux / Ubuntu / WSL:
+
+```
+curl -fsSL https://raw.githubusercontent.com/thephenyl02-creator/research-rigor/main/install.sh | bash
+```
+
+Windows (PowerShell):
+
+```
+irm https://raw.githubusercontent.com/thephenyl02-creator/research-rigor/main/install.ps1 | iex
+```
+
+The installer auto-installs the Claude Code CLI if missing, survives
+PATH/profile/SSH problems, and falls back to a direct no-git skill copy if
+the plugin route is blocked. Safe to re-run; it updates an existing install.
+
+**Already have Claude Code?** Run once inside Claude Code:
 
 ```
 /plugin marketplace add thephenyl02-creator/research-rigor
 /plugin install research-rigor@research-rigor
+```
+
+(or the same two commands with `claude plugin ...` from any terminal). The
+plugin payload is a sha256-pinned zip; for a fully git-free chain, add the
+marketplace by its manifest URL instead:
+
+```
+claude plugin marketplace add https://raw.githubusercontent.com/thephenyl02-creator/research-rigor/main/.claude-plugin/marketplace.json
 ```
 
 **Any Agent-Skills-compatible tool** (Claude Code, Cursor, Copilot, Codex, …) via the community [skills CLI](https://github.com/vercel-labs/skills):
